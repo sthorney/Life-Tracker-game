@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Life RPG — Quest Tracker</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B0D12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/progress.css">
+<link rel="stylesheet" href="css/badges.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<h2 class="sr-only">Life gamification dashboard — quests, daily tasks, weight tracker, calorie tracker, and rewards</h2>
+
+<div class="app">
+  <div class="hdr-row">
+    <header class="hud">
+      <div class="hud-left">
+        <div id="lvl-title">⚔️ Level 1 — Novice Adventurer</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="xp-row">
+          <span id="xp-txt-hud">0 / 100 XP</span>
+        </div>
+        <div class="xp-track">
+          <div class="xp-fill" id="xp-bar-hud"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span class="hud-stat hud-energy"><i class="ti ti-bolt" aria-hidden="true"></i> <span id="energy">64</span></span>
+        <span class="hud-stat hud-hp"><i class="ti ti-heart" aria-hidden="true"></i> <span id="hp">82</span></span>
+        <span class="hud-stat hud-coins"><i class="ti ti-coin" aria-hidden="true"></i> <span id="coins">240</span></span>
+      </div>
+    </header>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPage('quests',this)"><i class="ti ti-sword" aria-hidden="true"></i> Quests</button>
+    <button class="nav-btn" onclick="showPage('tasks',this)"><i class="ti ti-checklist" aria-hidden="true"></i> Daily tasks</button>
+    <button class="nav-btn" onclick="showPage('tracker',this)"><i class="ti ti-chart-line" aria-hidden="true"></i> Weekly tracker</button>
+    <button class="nav-btn" onclick="showPage('rewards',this)"><i class="ti ti-gift" aria-hidden="true"></i> Rewards</button>
+  </div>
+
+  <div id="page-quests" class="page active">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-label">Total XP</div><div class="stat-value" id="s-xp">0</div></div>
+      <div class="stat"><div class="stat-label">Level</div><div class="stat-value" id="s-lvl">1</div></div>
+      <div class="stat"><div class="stat-label">Done today</div><div class="stat-value" id="s-done">0/0</div></div>
+      <div class="stat"><div class="stat-label">Big goals</div><div class="stat-value" id="s-miles">0/0</div></div>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-row"><span>Progress to next level</span><span id="xp-txt">0 / 100 XP</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xp-bar" style="width:0%"></div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;flex-wrap:wrap;gap:6px;">
+      <div class="tabs">
+        <div class="tab active" onclick="setQTab('all',this)">All</div>
+        <div class="tab" onclick="setQTab('diet',this)">Diet</div>
+        <div class="tab" onclick="setQTab('house',this)">House</div>
+        <div class="tab" onclick="setQTab('career',this)">Career</div>
+        <div class="tab" onclick="setQTab('wellness',this)">Wellness</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-sm" onclick="resetDaily()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset daily</button>
+        <button class="btn-sm danger" onclick="resetProgress()"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Full reset</button>
+      </div>
+    </div>
+    <div id="quest-list"></div>
+    <div class="add-row">
+      <input id="q-name" placeholder="Add a quest..." />
+      <select id="q-cat"><option value="diet">Diet</option><option value="house">House</option><option value="career">Career</option><option value="wellness">Wellness</option></select>
+      <select id="q-xp"><option value="10">+10</option><option value="20">+20</option><option value="25">+25</option><option value="50">+50</option><option value="100">+100</option></select>
+      <button onclick="addQuest()">Add</button>
+    </div>
+    <div class="sec-title">Big goals</div>
+    <div id="milestone-list"></div>
+  </div>
+
+  <div id="page-tasks" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+      <div style="font-size:14px;font-weight:500;color:var(--color-text-primary);" id="task-date"></div>
+      <button class="btn-sm" onclick="clearDoneTasks()">Clear completed</button>
+    </div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div id="task-list"></div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+        <input id="t-name" placeholder="Add a task..." style="flex:1;min-width:140px;font-size:13px;" />
+        <select id="t-pri" style="font-size:12px;">
+          <option value="high">High priority</option>
+          <option value="med" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button onclick="addTask()">Add</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-label">Total tasks</div><div class="stat-value" id="t-total">0</div></div>
+      <div class="stat"><div class="stat-label">Completed</div><div class="stat-value" id="t-done">0</div></div>
+      <div class="stat"><div class="stat-label">Remaining</div><div class="stat-value" id="t-remaining">0</div></div>
+    </div>
+  </div>
+
+  <div id="page-tracker" class="page">
+    <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;">
+      <div class="tab active" onclick="setTrTab('weight',this)" id="tr-tab-weight">Weight log</div>
+      <div class="tab" onclick="setTrTab('calories',this)" id="tr-tab-calories">Calorie log</div>
+    </div>
+
+    <div id="tr-weight">
+      <div class="card" style="margin-bottom:10px;">
+        <div class="summary-row" style="margin-top:0;margin-bottom:12px;">
+          <div class="summary-card"><div class="summary-label">Starting weight</div><div class="summary-val" id="w-start">—</div></div>
+          <div class="summary-card"><div class="summary-label">Current weight</div><div class="summary-val" id="w-current">—</div></div>
+          <div class="summary-card"><div class="summary-label">Total lost</div><div class="summary-val" id="w-lost">—</div></div>
+          <div class="summary-card"><div class="summary-label">This week</div><div class="summary-val" id="w-week-change">—</div></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="week-table">
+            <thead><tr><th style="width:90px;">Week</th><th style="width:80px;">Date</th><th style="width:90px;">Weight (lbs)</th><th style="width:70px;">Change</th><th style="width:40px;"></th></tr></thead>
+            <tbody id="weight-rows"></tbody>
+          </table>
+        </div>
+        <button class="btn-sm" style="margin-top:10px;" onclick="addWeightRow()"><i class="ti ti-plus" aria-hidden="true"></i> Add week</button>
+      </div>
+    </div>
+
+    <div id="tr-calories" style="display:none;">
+      <div class="card" style="margin-bottom:10px;">
+        <div class="summary-row" style="margin-top:0;margin-bottom:12px;">
+          <div class="summary-card"><div class="summary-label">Avg daily calories</div><div class="summary-val" id="c-avg">—</div></div>
+          <div class="summary-card"><div class="summary-label">Avg daily goal</div><div class="summary-val" id="c-goal-avg">—</div></div>
+          <div class="summary-card"><div class="summary-label">Weeks tracked</div><div class="summary-val" id="c-weeks">0</div></div>
+          <div class="summary-card"><div class="summary-label">Under goal</div><div class="summary-val" id="c-under">—</div></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="week-table">
+            <thead><tr><th style="width:80px;">Week</th><th style="width:80px;">Date</th><th style="width:90px;">Avg cal/day</th><th style="width:90px;">Daily goal</th><th style="width:70px;">Status</th><th style="width:40px;"></th></tr></thead>
+            <tbody id="cal-rows"></tbody>
+          </table>
+        </div>
+        <button class="btn-sm" style="margin-top:10px;" onclick="addCalRow()"><i class="ti ti-plus" aria-hidden="true"></i> Add week</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-rewards" class="page">
+    <div class="stats-row" style="margin-bottom:1rem;">
+      <div class="stat"><div class="stat-label">Total XP</div><div class="stat-value" id="r-xp">0</div></div>
+      <div class="stat"><div class="stat-label">Rewards unlocked</div><div class="stat-value" id="r-unlocked">0</div></div>
+    </div>
+    <div class="rewards-grid" id="reward-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+ if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Service Worker registered'))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  });
+} 
+const LEVELS=[0,100,250,500,900,1500,2500,4000,6000,9000];
+const TITLES=["Novice Adventurer","Apprentice Hero","Rising Champion","Seasoned Warrior","Elite Quester","Legendary Achiever","Master of Goals","Grand Champion","Mythic Hero","Ascended Legend"];
+const CAT_LABELS={diet:"Diet",house:"House",career:"Career",wellness:"Wellness"};
+
+const DEFAULT={
+  xp:0,
+  quests:[
+    {id:1,name:"Track calories",cat:"diet",xp:20,done:false,daily:true},
+    {id:2,name:"Drink 60 oz of water",cat:"diet",xp:20,done:false,daily:true},
+    {id:3,name:"Stretching / mobility work",cat:"diet",xp:15,done:false,daily:true},
+    {id:4,name:"Take vitamins",cat:"diet",xp:10,done:false,daily:true},
+    {id:5,name:"Weigh myself",cat:"diet",xp:10,done:false,daily:true},
+    {id:6,name:"Complete a workout",cat:"diet",xp:40,done:false,daily:true},
+    {id:7,name:"Water before dinner",cat:"diet",xp:10,done:false,daily:true},
+    {id:8,name:"Water after brushing teeth",cat:"diet",xp:10,done:false,daily:true},
+    {id:9,name:"Update weekly weight & calorie tracker",cat:"diet",xp:25,done:false,daily:false},
+    {id:10,name:"Do the dishes at night",cat:"house",xp:15,done:false,daily:true},
+    {id:11,name:"Clean up for 1 hour",cat:"house",xp:25,done:false,daily:true},
+    {id:12,name:"Work on a house project",cat:"house",xp:50,done:false,daily:false},
+    {id:13,name:"Work on continuing education",cat:"career",xp:35,done:false,daily:true},
+    {id:14,name:"Work on personal project",cat:"career",xp:35,done:false,daily:true},
+    {id:15,name:"Journal",cat:"wellness",xp:20,done:false,daily:true},
+    {id:16,name:"Meditation",cat:"wellness",xp:20,done:false,daily:true},
+    {id:17,name:"Update task list",cat:"wellness",xp:10,done:false,daily:true},
+    {id:18,name:"Read before bed",cat:"wellness",xp:15,done:false,daily:true},
+    {id:19,name:"No screens before bed",cat:"wellness",xp:20,done:false,daily:true},
+    {id:20,name:"Play a puzzle game",cat:"wellness",xp:10,done:false,daily:true},
+  ],
+  milestones:[
+    {id:1,name:"Down 5 pounds",cat:"weight",xp:200,done:false},
+    {id:2,name:"Down 10 pounds",cat:"weight",xp:350,done:false},
+    {id:3,name:"Down 15 pounds",cat:"weight",xp:500,done:false},
+    {id:4,name:"Down 20 pounds",cat:"weight",xp:700,done:false},
+    {id:5,name:"Down 25 pounds",cat:"weight",xp:900,done:false},
+    {id:6,name:"Down 30 pounds",cat:"weight",xp:1200,done:false},
+    {id:7,name:"Start selling first product",cat:"career",xp:1000,done:false},
+    {id:8,name:"Earn a certification",cat:"career",xp:600,done:false},
+  ],
+  rewards:[
+    {id:1,name:"Cheat meal of choice",icon:"🍔",req:150},
+    {id:2,name:"New outfit",icon:"👕",req:350},
+    {id:3,name:"Movie night out",icon:"🎬",req:500},
+    {id:4,name:"Massage or spa day",icon:"💆",req:900},
+    {id:5,name:"New workout gear",icon:"👟",req:1200},
+    {id:6,name:"Nice dinner out",icon:"🍽️",req:1800},
+    {id:7,name:"Weekend getaway",icon:"🏕️",req:3000},
+    {id:8,name:"Big splurge purchase",icon:"🎁",req:6000},
+  ],
+  tasks:[],
+  weightRows:[],
+  calRows:[],
+};
+
+let state;
+try{ const s=localStorage.getItem('lifegame4'); state=s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT)); }
+catch(e){ state=JSON.parse(JSON.stringify(DEFAULT)); }
+if(!state.tasks) state.tasks=[];
+if(!state.weightRows) state.weightRows=[];
+if(!state.calRows) state.calRows=[];
+
+let qTab='all', trTab='weight', nextId=300, nextTId=500, nextWId=700, nextCId=900;
+
+function save(){ try{localStorage.setItem('lifegame4',JSON.stringify(state));}catch(e){} }
+function getLevel(xp){ let l=1; for(let i=1;i<LEVELS.length;i++){ if(xp>=LEVELS[i]) l=i+1; else break; } return Math.min(l,LEVELS.length); }
+
+function showPage(p,el){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  el.classList.add('active');
+  render();
+}
+
+function setQTab(t,el){ qTab=t; document.querySelectorAll('#page-quests .tab').forEach(x=>x.classList.remove('active')); el.classList.add('active'); renderQuests(); }
+function setTrTab(t,el){ trTab=t; document.querySelectorAll('#page-tracker .tab').forEach(x=>x.classList.remove('active')); el.classList.add('active'); document.getElementById('tr-weight').style.display=t==='weight'?'':'none'; document.getElementById('tr-calories').style.display=t==='calories'?'':'none'; renderTracker(); }
+
+function render(){ renderHeader(); renderQuests(); renderMilestones(); renderRewards(); renderTasks(); renderTracker(); }
+
+function renderHeader(){
+  const xp=state.xp, lvl=getLevel(xp);
+  const floor=LEVELS[lvl-1], ceil=LEVELS[lvl]||floor+1000;
+  const pct=Math.min(100,Math.round((xp-floor)/(ceil-floor)*100));
+  document.getElementById('lvl-title').textContent='⚔️ Level '+lvl+' — '+(TITLES[lvl-1]||'Legend');
+  ['s-xp','r-xp'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=xp; });
+  if(document.getElementById('s-lvl')) document.getElementById('s-lvl').textContent=lvl;
+  const vis=qTab==='all'?state.quests:state.quests.filter(q=>q.cat===qTab);
+  if(document.getElementById('s-done')) document.getElementById('s-done').textContent=vis.filter(q=>q.done).length+'/'+vis.length;
+  if(document.getElementById('s-miles')) document.getElementById('s-miles').textContent=state.milestones.filter(m=>m.done).length+'/'+state.milestones.length;
+  ['xp-bar','xp-bar-hud'].forEach(id=>{ const el=document.getElementById(id); if(el) el.style.width=pct+'%'; });
+  ['xp-txt','xp-txt-hud'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=(xp-floor)+' / '+(ceil-floor)+' XP'; });
+  const ru=state.rewards.filter(r=>xp>=r.req).length;
+  if(document.getElementById('r-unlocked')) document.getElementById('r-unlocked').textContent=ru;
+}
+
+function renderQuests(){
+  const ql=document.getElementById('quest-list');
+  if(!ql) return;
+  ql.innerHTML='';
+  const filtered=qTab==='all'?state.quests:state.quests.filter(q=>q.cat===qTab);
+  filtered.forEach(q=>{
+    const d=document.createElement('div');
+    d.className='quest'+(q.done?' done':'');
+    d.innerHTML=`<div class="qcheck${q.done?' on':''}">${q.done?'<i class="ti ti-check"></i>':''}</div>
+    <div class="qinfo"><div class="qname" style="${q.done?'text-decoration:line-through;':''}">${q.name}</div>
+    <div class="qsub"><span class="cat-badge cat-${q.cat}">${CAT_LABELS[q.cat]||q.cat}</span><span style="font-size:10px;color:var(--color-text-secondary);">${q.daily?'daily':''}</span></div></div>
+    <div class="qxp">+${q.xp} XP</div>`;
+    d.onclick=()=>toggleQuest(q.id);
+    ql.appendChild(d);
+  });
+}
+
+function renderMilestones(){
+  const ml=document.getElementById('milestone-list');
+  if(!ml) return;
+  ml.innerHTML='';
+  state.milestones.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='milestone'+(m.done?' done':'');
+    const isCar=m.cat==='career';
+    d.innerHTML=`<div class="m-icon${isCar?' career':''}"><i class="ti ${isCar?'ti-trophy':'ti-scale'}" aria-hidden="true"></i></div>
+    <div class="m-info"><div class="m-name">${m.name}</div><div class="m-sub">+${m.xp} XP on claim</div></div>
+    ${m.done?'<span class="m-done-badge"><i class="ti ti-check" style="font-size:10px"></i> Done</span>':`<button class="m-btn" onclick="claimMilestone(${m.id})">Claim</button>`}`;
+    ml.appendChild(d);
+  });
+}
+
+function renderRewards(){
+  const rl=document.getElementById('reward-list');
+  if(!rl) return;
+  rl.innerHTML='';
+  state.rewards.forEach(r=>{
+    const u=state.xp>=r.req;
+    const d=document.createElement('div');
+    d.className='reward'+(u?' unlocked':'');
+    d.innerHTML=`<div class="r-icon">${r.icon}</div><div class="r-name">${r.name}</div><div class="r-req">${r.req} XP required</div><span class="r-badge${u?' on':''}">${u?'Unlocked!':'Locked'}</span>`;
+    rl.appendChild(d);
+  });
+}
+
+function renderTasks(){
+  const tl=document.getElementById('task-list');
+  if(!tl) return;
+  const now=new Date();
+  const dateEl=document.getElementById('task-date');
+  if(dateEl) dateEl.textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  tl.innerHTML='';
+  if(!state.tasks.length){
+    tl.innerHTML='<div style="font-size:13px;color:var(--color-text-secondary);padding:12px 0;">No tasks yet — add one below.</div>';
+  }
+  const sorted=[...state.tasks].sort((a,b)=>{ const po={high:0,med:1,low:2}; return (a.done===b.done)?(po[a.pri]-po[b.pri]):(a.done?1:-1); });
+  sorted.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='task-item';
+    const priLabel={high:'High',med:'Medium',low:'Low'};
+    d.innerHTML=`<div class="t-check${t.done?' on':''}" onclick="toggleTask(${t.id})">${t.done?'<i class="ti ti-check"></i>':''}</div>
+    <div class="t-name${t.done?' done':''}" onclick="toggleTask(${t.id})">${t.name}</div>
+    <span class="t-pri pri-${t.pri}">${priLabel[t.pri]}</span>
+    <button class="t-del" onclick="deleteTask(${t.id})" aria-label="Delete task"><i class="ti ti-trash" style="font-size:14px"></i></button>`;
+    tl.appendChild(d);
+  });
+  const total=state.tasks.length, done=state.tasks.filter(t=>t.done).length;
+  if(document.getElementById('t-total')) document.getElementById('t-total').textContent=total;
+  if(document.getElementById('t-done')) document.getElementById('t-done').textContent=done;
+  if(document.getElementById('t-remaining')) document.getElementById('t-remaining').textContent=total-done;
+}
+
+function renderTracker(){
+  renderWeightRows();
+  renderCalRows();
+}
+
+function renderWeightRows(){
+  const tbody=document.getElementById('weight-rows');
+  if(!tbody) return;
+  tbody.innerHTML='';
+  state.weightRows.forEach((row,i)=>{
+    const prev=i>0?state.weightRows[i-1].weight:null;
+    const curr=row.weight?parseFloat(row.weight):null;
+    let trendHtml='<span class="trend-eq">—</span>';
+    if(curr&&prev){ const d=(curr-prev).toFixed(1); trendHtml=d>0?`<span class="trend-up">+${d}</span>`:(d<0?`<span class="trend-dn">${d}</span>`:'<span class="trend-eq">0</span>'); }
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="color:var(--color-text-secondary);font-size:12px;">Week ${row.week}</td>
+    <td><input type="text" value="${row.date||''}" placeholder="mm/dd" style="width:60px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:3px 5px;background:var(--color-background-primary);color:var(--color-text-primary);" onchange="updateWeightRow(${row.id},'date',this.value)" /></td>
+    <td><input type="number" value="${row.weight||''}" placeholder="0.0" step="0.1" onchange="updateWeightRow(${row.id},'weight',this.value)" /></td>
+    <td>${trendHtml}</td>
+    <td><button class="t-del" onclick="deleteWeightRow(${row.id})" aria-label="Delete row"><i class="ti ti-trash" style="font-size:13px"></i></button></td>`;
+    tbody.appendChild(tr);
+  });
+  const weights=state.weightRows.map(r=>parseFloat(r.weight)).filter(v=>!isNaN(v));
+  const start=weights.length?weights[0].toFixed(1):'—';
+  const curr=weights.length?weights[weights.length-1].toFixed(1):'—';
+  const lost=weights.length>=2?((weights[0]-weights[weights.length-1]).toFixed(1)):'—';
+  const weekChange=weights.length>=2?((weights[weights.length-1]-weights[weights.length-2]).toFixed(1)):'—';
+  if(document.getElementById('w-start')) document.getElementById('w-start').textContent=start!=='—'?start+' lbs':'—';
+  if(document.getElementById('w-current')) document.getElementById('w-current').textContent=curr!=='—'?curr+' lbs':'—';
+  if(document.getElementById('w-lost')) document.getElementById('w-lost').textContent=lost!=='—'?(parseFloat(lost)>0?'+'+lost:lost)+' lbs':'—';
+  if(document.getElementById('w-week-change')) document.getElementById('w-week-change').textContent=weekChange!=='—'?(parseFloat(weekChange)>0?'+'+weekChange:weekChange)+' lbs':'—';
+}
+
+function renderCalRows(){
+  const tbody=document.getElementById('cal-rows');
+  if(!tbody) return;
+  tbody.innerHTML='';
+  state.calRows.forEach(row=>{
+    const avg=parseFloat(row.avg), goal=parseFloat(row.goal);
+    let statusHtml='<span class="trend-eq">—</span>';
+    if(!isNaN(avg)&&!isNaN(goal)){ statusHtml=avg<=goal?'<span class="trend-dn" style="font-weight:500;">Under</span>':'<span class="trend-up" style="font-weight:500;">Over</span>'; }
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="color:var(--color-text-secondary);font-size:12px;">Week ${row.week}</td>
+    <td><input type="text" value="${row.date||''}" placeholder="mm/dd" style="width:60px;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:3px 5px;background:var(--color-background-primary);color:var(--color-text-primary);" onchange="updateCalRow(${row.id},'date',this.value)" /></td>
+    <td><input type="number" value="${row.avg||''}" placeholder="0" onchange="updateCalRow(${row.id},'avg',this.value)" /></td>
+    <td><input type="number" value="${row.goal||''}" placeholder="0" onchange="updateCalRow(${row.id},'goal',this.value)" /></td>
+    <td>${statusHtml}</td>
+    <td><button class="t-del" onclick="deleteCalRow(${row.id})" aria-label="Delete row"><i class="ti ti-trash" style="font-size:13px"></i></button></td>`;
+    tbody.appendChild(tr);
+  });
+  const avgs=state.calRows.map(r=>parseFloat(r.avg)).filter(v=>!isNaN(v));
+  const goals=state.calRows.map(r=>parseFloat(r.goal)).filter(v=>!isNaN(v));
+  const avgAvg=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length):'—';
+  const avgGoal=goals.length?Math.round(goals.reduce((a,b)=>a+b,0)/goals.length):'—';
+  const underCount=state.calRows.filter(r=>parseFloat(r.avg)<=parseFloat(r.goal)&&!isNaN(parseFloat(r.avg))&&!isNaN(parseFloat(r.goal))).length;
+  if(document.getElementById('c-avg')) document.getElementById('c-avg').textContent=avgAvg!=='—'?avgAvg.toLocaleString():'—';
+  if(document.getElementById('c-goal-avg')) document.getElementById('c-goal-avg').textContent=avgGoal!=='—'?avgGoal.toLocaleString():'—';
+  if(document.getElementById('c-weeks')) document.getElementById('c-weeks').textContent=state.calRows.length;
+  if(document.getElementById('c-under')) document.getElementById('c-under').textContent=state.calRows.length?underCount+'/'+state.calRows.length:'—';
+}
+
+function toggleQuest(id){
+  const q=state.quests.find(x=>x.id===id); if(!q) return;
+  const prev=getLevel(state.xp);
+  if(!q.done){ q.done=true; state.xp+=q.xp; showToast('+'+q.xp+' XP — '+q.name); }
+  else{ q.done=false; state.xp=Math.max(0,state.xp-q.xp); }
+  if(getLevel(state.xp)>prev) setTimeout(()=>showToast('Level up! You reached level '+getLevel(state.xp)+' 🎉'),1200);
+  save(); render();
+}
+
+function claimMilestone(id){
+  const m=state.milestones.find(x=>x.id===id); if(!m||m.done) return;
+  const prev=getLevel(state.xp); m.done=true; state.xp+=m.xp;
+  showToast('Big goal reached! +'+m.xp+' XP 🏆');
+  if(getLevel(state.xp)>prev) setTimeout(()=>showToast('Level up! 🎉'),1400);
+  save(); render();
+}
+
+function resetDaily(){
+  state.quests.filter(q=>q.daily&&q.done).forEach(q=>{ state.xp=Math.max(0,state.xp-q.xp); q.done=false; });
+  save(); render(); showToast('Daily quests reset — new day!');
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress? This clears your XP, level, quest/milestone completion, tasks, and tracker history. This cannot be undone.')) return;
+  state=JSON.parse(JSON.stringify(DEFAULT));
+  nextId=300; nextTId=500; nextWId=700; nextCId=900;
+  save(); render(); showToast('Progress reset — fresh start! 🔄');
+}
+
+function addQuest(){
+  const n=document.getElementById('q-name').value.trim(); if(!n) return;
+  state.quests.push({id:nextId++,name:n,cat:document.getElementById('q-cat').value,xp:parseInt(document.getElementById('q-xp').value),done:false,daily:true});
+  document.getElementById('q-name').value=''; save(); render();
+}
+
+function toggleTask(id){
+  const t=state.tasks.find(x=>x.id===id); if(!t) return;
+  t.done=!t.done; save(); renderTasks();
+}
+
+function deleteTask(id){ state.tasks=state.tasks.filter(x=>x.id!==id); save(); renderTasks(); }
+
+function addTask(){
+  const n=document.getElementById('t-name').value.trim(); if(!n) return;
+  state.tasks.push({id:nextTId++,name:n,pri:document.getElementById('t-pri').value,done:false});
+  document.getElementById('t-name').value=''; save(); renderTasks();
+}
+
+function clearDoneTasks(){ state.tasks=state.tasks.filter(t=>!t.done); save(); renderTasks(); }
+
+function addWeightRow(){
+  const wk=state.weightRows.length+1;
+  state.weightRows.push({id:nextWId++,week:wk,date:'',weight:''}); save(); renderWeightRows();
+}
+
+function updateWeightRow(id,field,val){ const r=state.weightRows.find(x=>x.id===id); if(r){ r[field]=val; save(); renderWeightRows(); } }
+function deleteWeightRow(id){ state.weightRows=state.weightRows.filter(x=>x.id!==id); state.weightRows.forEach((r,i)=>r.week=i+1); save(); renderWeightRows(); }
+
+function addCalRow(){
+  const wk=state.calRows.length+1;
+  state.calRows.push({id:nextCId++,week:wk,date:'',avg:'',goal:''}); save(); renderCalRows();
+}
+
+function updateCalRow(id,field,val){ const r=state.calRows.find(x=>x.id===id); if(r){ r[field]=val; save(); renderCalRows(); } }
+function deleteCalRow(id){ state.calRows=state.calRows.filter(x=>x.id!==id); state.calRows.forEach((r,i)=>r.week=i+1); save(); renderCalRows(); }
+
+let toastTimer;
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2400); }
+
+document.getElementById('q-name').addEventListener('keydown',e=>{ if(e.key==='Enter') addQuest(); });
+document.getElementById('t-name').addEventListener('keydown',e=>{ if(e.key==='Enter') addTask(); });
+
+render();
+</script>
+</body>
+</html>

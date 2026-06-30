@@ -1,0 +1,119 @@
+.btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: var(--fast);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: var(--success);
+  color: black;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--card-hover);
+  color: var(--text);
+}
+
+/* small utility button used throughout the dashboard (reset daily, clear completed, add week...) */
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: var(--fast);
+}
+
+.btn-sm:hover {
+  color: var(--text);
+  border-color: var(--primary);
+  background: var(--card-hover);
+}
+
+.btn-sm.danger {
+  color: var(--danger);
+  border-color: rgba(255,91,91,0.3);
+}
+
+.btn-sm.danger:hover {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-sm i { font-size: 13px; }
+
+/* the main "Add" button next to quest/task inputs */
+.add-row button {
+  background: linear-gradient(135deg, var(--primary), #6FA0FF);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--fast);
+}
+
+.add-row button:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* claim button on milestones */
+.m-btn {
+  background: linear-gradient(135deg, var(--legendary), #B68CFF);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: var(--fast);
+}
+
+.m-btn:hover {
+  box-shadow: 0 0 16px var(--legendary-glow);
+  transform: translateY(-1px);
+}
+
+/* delete icon buttons (tasks, weight/cal rows) */
+.t-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: var(--fast);
+  flex-shrink: 0;
+}
+
+.t-del:hover {
+  color: var(--danger);
+  background: rgba(255,91,91,0.1);
+}

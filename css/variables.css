@@ -1,0 +1,73 @@
+:root {
+
+  /* === BACKGROUND SYSTEM === */
+  --bg: #0B0D12;
+  --surface: #12151D;
+  --card: #181C26;
+  --card-hover: #1F2430;
+  --border: #262C39;
+  --border-soft: #1D2230;
+
+  /* === ACCENTS === */
+  --primary: #4F8CFF;
+  --primary-2: #7CA8FF;
+  --primary-glow: rgba(79, 140, 255, 0.28);
+
+  --success: #38D996;
+  --warning: #FFB547;
+  --danger: #FF5B5B;
+
+  --xp: #FFD34D;
+  --xp-2: #FFB23D;
+  --legendary: #9C6CFF;
+  --legendary-glow: rgba(156, 108, 255, 0.28);
+
+  /* category accents */
+  --cat-diet: #38D996;
+  --cat-house: #4F8CFF;
+  --cat-career: #FFB547;
+  --cat-wellness: #9C6CFF;
+
+  /* === TEXT === */
+  --text: #F4F6FA;
+  --text-secondary: #9AA2B4;
+  --text-muted: #5E6576;
+
+  /* legacy aliases referenced directly in markup/JS — keep in sync with the system above */
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-background-primary: var(--surface);
+  --color-border-secondary: var(--border);
+  --border-radius-md: var(--radius-md);
+
+  /* === TYPE === */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* === SPACING (8pt grid) === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+
+  /* === BORDER RADIUS === */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* === SHADOWS === */
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.28);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.34);
+  --shadow-glow: 0 0 20px rgba(79,140,255,0.25);
+  --shadow-glow-gold: 0 0 18px rgba(255,211,77,0.35);
+
+  /* === TRANSITIONS === */
+  --fast: 150ms ease;
+  --medium: 250ms ease;
+  --slow: 400ms ease;
+}

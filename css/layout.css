@@ -1,0 +1,136 @@
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px 56px;
+  min-height: 100vh;
+}
+
+.hdr-row {
+  margin-bottom: 14px;
+}
+
+/* === HUD (status bar) === */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, var(--card) 0%, var(--surface) 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.hud-left {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hud-center {
+  flex: 1 1 200px;
+  min-width: 140px;
+}
+
+.hud-center .xp-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.hud-center .xp-row span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+}
+
+.hud-stat i { font-size: 14px; }
+.hud-energy i { color: var(--warning); }
+.hud-hp i { color: var(--danger); }
+.hud-coins i { color: var(--xp); }
+
+/* === NAV === */
+.nav {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  margin-bottom: 18px;
+  position: sticky;
+  top: 70px;
+  z-index: 9;
+  overflow-x: auto;
+}
+
+.nav-btn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: var(--fast);
+}
+
+.nav-btn i { font-size: 14px; flex-shrink: 0; }
+
+@media (max-width: 380px) {
+  .nav-btn { font-size: 10px; }
+}
+
+.nav-btn:hover {
+  color: var(--text);
+  background: var(--card-hover);
+}
+
+.nav-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #6FA0FF);
+  box-shadow: var(--shadow-glow);
+}
+
+/* === PAGES === */
+.page {
+  display: none;
+  animation: fadeIn var(--medium);
+}
+
+.page.active {
+  display: block;
+}

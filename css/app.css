@@ -1,0 +1,316 @@
+/* === Filter tabs (All / Diet / House / Career / Wellness, Weight / Calorie) === */
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: var(--fast);
+  user-select: none;
+}
+
+.tab:hover {
+  color: var(--text);
+  border-color: var(--primary);
+}
+
+.tab.active {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* === Quest list === */
+#quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: var(--fast);
+}
+
+.quest:hover {
+  background: var(--card-hover);
+  border-color: var(--border);
+}
+
+.quest.done {
+  opacity: 0.55;
+}
+
+.qcheck {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  transition: var(--fast);
+}
+
+.qcheck.on {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.qinfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.qname {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.qsub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qxp {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--xp);
+  white-space: nowrap;
+}
+
+/* === Milestones (big goals) === */
+#milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  transition: var(--fast);
+}
+
+.milestone:hover {
+  border-color: var(--legendary);
+}
+
+.milestone.done {
+  opacity: 0.55;
+}
+
+.m-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(79,140,255,0.15);
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.m-icon.career {
+  background: rgba(255,181,71,0.15);
+  color: var(--warning);
+}
+
+.m-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.m-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+/* === Rewards === */
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.reward {
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px 12px;
+  text-align: center;
+  transition: var(--fast);
+}
+
+.reward.unlocked {
+  border-color: var(--xp);
+  box-shadow: 0 0 0 1px var(--xp) inset, var(--shadow-glow-gold);
+}
+
+.r-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.r-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.r-req {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* === Daily tasks === */
+#task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.task-item:last-child { border-bottom: none; }
+
+.t-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: var(--fast);
+}
+
+.t-check.on {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.t-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t-name.done {
+  color: var(--text-muted);
+}
+
+/* === Weekly tracker table === */
+.week-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.week-table th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 6px 8px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.week-table td {
+  padding: 6px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: middle;
+}
+
+.week-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* === Toast === */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 12px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--medium);
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+@media (max-width: 420px) {
+  .rewards-grid { grid-template-columns: 1fr 1fr; }
+  .hud { padding: 12px 14px; }
+}

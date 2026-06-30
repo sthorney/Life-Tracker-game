@@ -1,0 +1,88 @@
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-xp {
+  background: var(--xp);
+  color: black;
+}
+
+.badge-legendary {
+  background: var(--legendary);
+  color: white;
+}
+
+/* === quest category badges === */
+.cat-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cat-diet     { background: rgba(56,217,150,0.15);  color: var(--cat-diet); }
+.cat-house    { background: rgba(79,140,255,0.15);  color: var(--cat-house); }
+.cat-career   { background: rgba(255,181,71,0.15);  color: var(--cat-career); }
+.cat-wellness { background: rgba(156,108,255,0.15); color: var(--cat-wellness); }
+
+/* === task priority badges === */
+.t-pri {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pri-high { background: rgba(255,91,91,0.15); color: var(--danger); }
+.pri-med  { background: rgba(255,181,71,0.15); color: var(--warning); }
+.pri-low  { background: rgba(154,162,180,0.15); color: var(--text-secondary); }
+
+/* === weight / calorie trend indicators === */
+.trend-up { color: var(--danger); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.trend-dn { color: var(--success); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.trend-eq { color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; }
+
+/* === milestone "done" pill === */
+.m-done-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(56,217,150,0.15);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* === reward locked/unlocked pill === */
+.r-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.r-badge.on {
+  background: rgba(255,211,77,0.15);
+  color: var(--xp);
+  border-color: transparent;
+}
